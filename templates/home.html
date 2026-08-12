@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+{% block title %}Home{% endblock %}
+{% block content %}
+    <div class="hero">
+        <h1>Student Result Management System</h1>
+        <p>
+            A simple web application to manage student records, subjects, and exam results.
+            Add students and subjects, record marks, and automatically calculate totals,
+            percentages, and PASS/FAIL status.
+        </p>
+        <div class="hero-links">
+            <a href="{% url 'student_list' %}" class="btn">Manage Students</a>
+            <a href="{% url 'subject_list' %}" class="btn">Manage Subjects</a>
+            <a href="{% url 'result_list' %}" class="btn">Manage Results</a>
+            <a href="{% url 'dashboard' %}" class="btn">View Dashboard</a>
+        </div>
+    </div>
+{% endblock %}

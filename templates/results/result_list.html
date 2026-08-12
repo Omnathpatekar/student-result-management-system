@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+{% block title %}Results{% endblock %}
+{% block content %}
+    <h1>Results</h1>
+    <a href="{% url 'result_add' %}" class="btn">+ Add Result</a>
+    <table>
+        <thead>
+            <tr><th>Student</th><th>Subject</th><th>Semester</th><th>Marks</th><th>Actions</th></tr>
+        </thead>
+        <tbody>
+            {% for result in results %}
+            <tr>
+                <td>{{ result.student.student_id }} - {{ result.student.full_name }}</td>
+                <td>{{ result.subject.subject_name }}</td>
+                <td>{{ result.semester }}</td>
+                <td>{{ result.marks_obtained }}/{{ result.subject.max_marks }}</td>
+                <td><a href="{% url 'result_delete' result.pk %}">Delete</a></td>
+            </tr>
+            {% empty %}
+            <tr><td colspan="5">No results found.</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+{% endblock %}

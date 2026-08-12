@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+{% block title %}Delete Result{% endblock %}
+{% block content %}
+    <h1>Delete Result</h1>
+    <p>Delete result for <strong>{{ result.student.full_name }}</strong> in <strong>{{ result.subject.subject_name }}</strong>?</p>
+    <form method="post">
+        {% csrf_token %}
+        <button type="submit" class="btn btn-danger">Yes, Delete</button>
+        <a href="{% url 'result_list' %}" class="btn btn-secondary">Cancel</a>
+    </form>
+{% endblock %}

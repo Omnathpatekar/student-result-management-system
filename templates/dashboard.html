@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+    <h1>Dashboard</h1>
+    <div class="dashboard-grid">
+        <div class="card">
+            <h2>{{ total_students }}</h2>
+            <p>Total Students</p>
+        </div>
+        <div class="card">
+            <h2>{{ total_subjects }}</h2>
+            <p>Total Subjects</p>
+        </div>
+        <div class="card">
+            <h2>{{ total_results }}</h2>
+            <p>Total Results</p>
+        </div>
+        <div class="card pass">
+            <h2>{{ passed }}</h2>
+            <p>Passed Students</p>
+        </div>
+        <div class="card fail">
+            <h2>{{ failed }}</h2>
+            <p>Failed Students</p>
+        </div>
+    </div>
+{% endblock %}

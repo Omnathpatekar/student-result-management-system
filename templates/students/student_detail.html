@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+{% block title %}Student Detail{% endblock %}
+{% block content %}
+    <h1>{{ student.full_name }}</h1>
+    <table>
+        <tr><th>Student ID</th><td>{{ student.student_id }}</td></tr>
+        <tr><th>Email</th><td>{{ student.email }}</td></tr>
+        <tr><th>Phone</th><td>{{ student.phone_number }}</td></tr>
+        <tr><th>Course</th><td>{{ student.course }}</td></tr>
+        <tr><th>Year</th><td>{{ student.year }}</td></tr>
+        <tr><th>Division</th><td>{{ student.division }}</td></tr>
+    </table>
+
+    <h2>Results</h2>
+    <table>
+        <thead>
+            <tr><th>Subject</th><th>Semester</th><th>Marks Obtained</th><th>Max Marks</th></tr>
+        </thead>
+        <tbody>
+            {% for result in results %}
+            <tr>
+                <td>{{ result.subject.subject_name }}</td>
+                <td>{{ result.semester }}</td>
+                <td>{{ result.marks_obtained }}</td>
+                <td>{{ result.subject.max_marks }}</td>
+            </tr>
+            {% empty %}
+            <tr><td colspan="4">No results recorded yet.</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    <a href="{% url 'student_list' %}" class="btn btn-secondary">Back to Students</a>
+{% endblock %}
