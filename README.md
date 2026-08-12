@@ -57,7 +57,7 @@ SQLite is used as the database. The system has three models:
 
 ## Installation
 ```bash
-git clone <your-repo-url>
+git clone https://github.com/Omnathpatekar/student-result-management-system
 cd student-result-management-system
 python -m venv venv
 venv\Scripts\activate      # Windows
